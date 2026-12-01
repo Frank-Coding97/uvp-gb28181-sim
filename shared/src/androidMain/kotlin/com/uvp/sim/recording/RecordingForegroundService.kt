@@ -68,7 +68,7 @@ class RecordingForegroundService : Service() {
 
     private fun buildNotification(): Notification {
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("UVP Sim · 录像中")
+            .setContentTitle("GB28181 Sim · 录像中")
             .setContentText("正在录像,请勿强退应用")
             .setSmallIcon(android.R.drawable.ic_menu_camera)  // 系统自带图标避免引资源
             .setOngoing(true)

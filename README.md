@@ -2,7 +2,7 @@
 
 # UVP GB28181 Sim
 
-**把手机变成一台 GB/T 28181 国标摄像机（-2022 / -2016 双版本）**
+**移动端国标设备模拟器 · 把手机变成一台 GB/T 28181 国标摄像机（-2022 / -2016 双版本）**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Platform](https://img.shields.io/badge/Platform-Android-brightgreen.svg)](https://github.com/Frank-Coding97/uvp-gb28181-sim/releases/latest)

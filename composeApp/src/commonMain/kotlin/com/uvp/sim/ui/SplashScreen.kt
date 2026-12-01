@@ -41,8 +41,8 @@ import org.jetbrains.compose.resources.painterResource
  * 视觉分组:
  *   上组(品牌层, 位于屏幕上 1/3 附近):
  *     - Logo 96dp 圆角
- *     - 中文主标 "统一视频接入平台"
- *     - 英文全称 "UNIFIED VIDEO PLATFORM" (大写 + 字距)
+ *     - 应用主标 "GB28181 Sim"
+ *     - 中文说明 "移动端国标设备模拟器"
  *   下组(功能层, 位于屏幕下 1/6):
  *     - Slogan "全能力手机国标 28181 模拟器"
  *
@@ -107,7 +107,7 @@ fun SplashScreen(
             )
             Spacer(Modifier.height(28.dp))
             Text(
-                text = "统一视频接入平台",
+                text = "GB28181 Sim",
                 color = UvpColor.Text,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Medium,
@@ -115,7 +115,7 @@ fun SplashScreen(
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "UNIFIED VIDEO PLATFORM",
+                text = "移动端国标设备模拟器",
                 color = UvpColor.TextHint,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Normal,

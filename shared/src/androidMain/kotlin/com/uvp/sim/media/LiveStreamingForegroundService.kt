@@ -61,7 +61,7 @@ class LiveStreamingForegroundService : Service() {
 
     private fun buildNotification(): Notification =
         NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("UVP Sim · 实时视频中")
+            .setContentTitle("GB28181 Sim · 实时视频中")
             .setContentText("进入后台时将显示“$BACKGROUND_VIDEO_MESSAGE”")
             .setSmallIcon(android.R.drawable.ic_menu_camera)
             .setOngoing(true)

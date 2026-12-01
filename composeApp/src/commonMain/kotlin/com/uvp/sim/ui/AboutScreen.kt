@@ -147,7 +147,7 @@ fun AboutScreen(
 
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "© 2026 UVP · 通用 GB/T 28181-2022 下级设备模拟器",
+            text = "© 2026 UVP · 移动端国标设备模拟器",
             fontSize = 10.sp,
             color = UvpColor.TextHint,
             modifier = Modifier.fillMaxWidth(),
@@ -177,13 +177,13 @@ private fun AboutHero() {
         )
         Spacer(Modifier.height(2.dp))
         Text(
-            "UVP GB28181 模拟器",
+            "UVP GB28181 Sim",
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
             color = UvpColor.Text,
         )
         Text(
-            "通用 GB/T 28181-2022 下级设备模拟器",
+            "移动端国标设备模拟器",
             fontSize = 11.sp,
             color = UvpColor.TextSecondary,
         )
