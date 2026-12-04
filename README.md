@@ -54,7 +54,7 @@
 **UVP GB28181 Sim 的回答：**
 
 - **随身携带的虚拟摄像头** — 手机即设备，零硬件依赖（Android / iOS 双端）
-- **完整协议覆盖** — 兼容 GB/T 28181-2016 / -2022 双版本，设备端 60+ 功能点全实现
+- **完整协议覆盖** — 兼容 GB/T 28181-2016 / -2022 双版本，设备端 45 项能力已实现
 - **可视化协议日志** — 每一条 SIP 报文结构化展示，调试不靠蒙
 - **主动业务完备** — 报警上报、抓拍、GPS 位置、录像通知全支持
 - **完全开源** — 遇到兼容性问题，直接改
@@ -74,7 +74,7 @@
 | 功能                            | Android | iOS |
 | ----------------------------- | ------- | --- |
 | REGISTER / Digest MD5 鉴权 / 注销 | ✅       | ✅   |
-| 心跳保活 + 超时自动重注册（指数退避）          | ✅       | ✅   |
+| 心跳保活 + 超时自动重注册          | ✅       | ✅   |
 | SIP over UDP / TCP            | ✅       | ✅   |
 | OPTIONS 探活响应                  | ✅       | ✅   |
 
@@ -128,7 +128,7 @@
 | 辅助控制（雨刷，GB/T 28181 A.3.7 表 A.11）           | ✅       | ✅   |
 | 在线升级（带 4 步进度回报 NOTIFY）                  | ✅       | ✅   |
 | 格式化 SD 卡（协议合规，不做业务）                     | ✅       | ✅   |
-| 目标跟踪（鱼眼/球机专属，手机无场景）                     | ✅       | ✅   |
+| 目标跟踪（鱼眼/球机专属，手机无场景）                     | ❌       | ❌   |
 
 ### 主动上报（设备 → 平台）
 
@@ -250,7 +250,7 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@17
 ```bash
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17
 
-# 1) 共享层 JVM 单测 — 跨平台 SIP / PS / RTP / MANSCDP 核心逻辑(~858 case)
+# 1) 共享层 JVM 单测 — 跨平台 SIP / PS / RTP / MANSCDP 核心逻辑(约 1,900+ case)
 ./gradlew :shared:jvmTest
 
 # 2) UI 单测(Compose Multiplatform commonTest)— Mapper / Composite Actions 等 UI 纯逻辑
@@ -274,7 +274,7 @@ GitHub Actions 在 `.github/workflows/ci.yml` 里跑两个 job:
 ```bash
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17
 ./gradlew :shared:compileKotlinMetadata --stacktrace   # KMP 元数据 fast-fail
-./gradlew :shared:jvmTest --stacktrace                  # 共享层 JVM 单测(858 个)
+./gradlew :shared:jvmTest --stacktrace                  # 共享层 JVM 单测(约 1,900+ 个)
 ./gradlew :androidApp:testDebugUnitTest --stacktrace    # Android 单测
 ./gradlew :androidApp:assembleDebug --stacktrace        # Android Debug APK
 ```
@@ -351,7 +351,7 @@ iosApp/      iOS 壳模块（SwiftUI + ComposeUIViewController,xcodegen 生成 .
 dev-env/     Python mock 联调辅助（snapshot-receiver 等）
 ```
 
-- **协议层零依赖**：SIP / SDP / PS / RTP / RTCP / MANSCDP 全部在 `shared/commonMain`，纯 Kotlin 无平台 API,~858 个 JVM 单测覆盖。
+- **协议层零依赖**：SIP / SDP / PS / RTP / RTCP / MANSCDP 全部在 `shared/commonMain`，纯 Kotlin 无平台 API，约 1,900+ 个 JVM 单测覆盖。
 - **UI 与领域解耦**：ViewModel 持有 `Model`（业务事实）+ `RenderState`（UI 派生），不让 UI 反向污染领域。
 - **iOS 媒体线已完整落地**：`shared/src/iosMain/` 接入 VideoToolbox（H.264/H.265 硬编）/ CoreAudio(G.711A / AAC)/ Filament 3D 云台预览，同一份 Compose UI 树跨端复用，只有底层编解码走各自原生 API。
 
@@ -429,7 +429,7 @@ Android v1 起 MobilePosition NOTIFY 上报的经纬度/速度/方向/高度来�
 - **权限**：应用首次冷启动请求 `ACCESS_FINE_LOCATION` + `ACCESS_COARSE_LOCATION`。用户拒绝或系统关闭定位服务时，设备端**完全不发送**任何 MobilePosition NOTIFY（无位置数据传出）
 - **无后台定位**：应用仅在前台跑时监听位置；未申请 `FOREGROUND_SERVICE_LOCATION`，锁屏 / 切后台后系统会自动断开定位
 
-iOS v1 仍走模拟位置（v1.1 会切换到 `CLLocationManager` 走同款流程）。
+iOS 已使用 `CLLocationManager` 真实定位，走与 Android 同款流程。
 
 ---
 
